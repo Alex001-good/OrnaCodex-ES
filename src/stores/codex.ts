@@ -1,3 +1,4 @@
+
 import { useAppStorage } from '@/composables/storage'
 import { yacoDb } from '@/db/codex'
 import {
@@ -75,7 +76,19 @@ export const useCodexState = defineStore('codex', () => {
   })
 
   async function updateEntriesTranslation(locale: string) {
-    const cacheTranslations = await yacoDb.translations.where('language').equals(locale).toArray()
+    let cacheTranslations = await yacoDb.translations
+      .where('language')
+      .equals(locale)
+      .toArray()
+
+    // Respaldo en inglés para el español.
+    if (locale === 'es' && cacheTranslations.length === 0) {
+      cacheTranslations = await yacoDb.translations
+        .where('language')
+        .equals('en')
+        .toArray()
+    }
+
     if (isUndefined(cacheTranslations)) {
       return false
     }
@@ -89,16 +102,27 @@ export const useCodexState = defineStore('codex', () => {
   }
 
   async function updateAbilitiesTranslation(locale: string) {
-    const cacheAbilitiesTranslations = await yacoDb.abilities
+    let cacheAbilitiesTranslations = await yacoDb.abilities
       .where('language')
       .equals(locale)
       .toArray()
+
+    // Respaldo de habilidades en inglés.
+    if (locale === 'es' && cacheAbilitiesTranslations.length === 0) {
+      cacheAbilitiesTranslations = await yacoDb.abilities
+        .where('language')
+        .equals('en')
+        .toArray()
+    }
+
     if (isUndefined(cacheAbilitiesTranslations)) {
       return false
     }
 
     const m = new Map()
-    cacheAbilitiesTranslations.forEach((t) => m.set(t.id, pick(t, ['name', 'description'])))
+    cacheAbilitiesTranslations.forEach((t) =>
+      m.set(t.id, pick(t, ['name', 'description'])),
+    )
     abilities.value = m
     return true
   }
@@ -128,35 +152,83 @@ export const useCodexState = defineStore('codex', () => {
     if (isNull(manifest.value)) {
       return false
     }
+
     const versionDiff = diff(manifest.value.version, config.version)
     if (!(versionDiff === 'minor' || isNull(versionDiff))) {
       return false
     }
+
     const yacoStore = useAppStorage('yaco')
-    const lastUpdated = new Date((await yacoStore.getItem('last_updated')) ?? 0)
+    const lastUpdated = new Date(
+      (await yacoStore.getItem('last_updated')) ?? 0,
+    )
     const updateAt = new Date(manifest.value.last_updated)
-    const { codex: codexFile, locales: localeFiles } = manifest.value.files
+    const { codex: codexFile, locales: localeFiles } =
+      manifest.value.files
+
     if (updateAt > lastUpdated) {
       const fetchData = fetchCodexData(codexFile)
+
+      // Compatibilidad con el idioma español.
       const translations = await Promise.all(
         supportedLocales.map(async (locale) => {
-          const localeFile = localeFiles[locale]
+          const useEnglishFallback =
+            locale === 'es' && isUndefined(localeFiles[locale])
+
+          const localeFile = useEnglishFallback
+            ? localeFiles['en']
+            : localeFiles[locale]
+
           if (isUndefined(localeFile)) {
             return {
               locale: locale,
               data: null,
             }
           }
-          const { data: localeData } = await fetchCodexI18n(localeFile)
+
+          const { data: localeData } =
+            await fetchCodexI18n(localeFile)
+
+          const data = localeData.value
+
+          if (isNull(data)) {
+            return {
+              locale: locale,
+              data: null,
+            }
+          }
+
+          if (!useEnglishFallback) {
+            return {
+              locale: locale,
+              data: data,
+            }
+          }
+
           return {
             locale: locale,
-            data: localeData.value,
+            data: {
+              ...data,
+              entries: data.entries.map((entry) => ({
+                ...entry,
+                language: locale,
+              })),
+              abilities: data.abilities.map((ability) => ({
+                ...ability,
+                language: locale,
+              })),
+              msg: {},
+            },
           }
         }),
       )
 
       const { data: codexData } = await fetchData
-      if (isNull(codexData.value) || translations.some((t) => isNull(t.data))) {
+
+      if (
+        isNull(codexData.value) ||
+        translations.some((t) => isNull(t.data))
+      ) {
         return false
       }
 
@@ -171,12 +243,15 @@ export const useCodexState = defineStore('codex', () => {
 
       return true
     }
+
     return false
   }
 
   async function initialize() {
     const yacoStore = useAppStorage('yaco')
-    lastUpdateAt.value = new Date((await yacoStore.getItem('last_updated')) ?? 0)
+    lastUpdateAt.value = new Date(
+      (await yacoStore.getItem('last_updated')) ?? 0,
+    )
 
     const metaKeys: Array<keyof CodexData['meta']> = [
       'icons',
@@ -185,6 +260,7 @@ export const useCodexState = defineStore('codex', () => {
       'ability_stats',
       'value_types',
     ]
+
     const cache = await yacoStore.getItems(metaKeys)
     if (cache.some((s) => isUndefined(s))) {
       return false
@@ -196,7 +272,10 @@ export const useCodexState = defineStore('codex', () => {
     if (isUndefined(cacheEntries)) {
       return false
     }
-    cacheEntries.forEach((e) => entries.value.set(e.category + '/' + e.id, e))
+
+    cacheEntries.forEach((e) =>
+      entries.value.set(e.category + '/' + e.id, e),
+    )
 
     if (!(await updateTranslation(i18n.global.locale.value))) {
       return false
