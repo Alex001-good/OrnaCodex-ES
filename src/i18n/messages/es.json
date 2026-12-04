@@ -1,0 +1,185 @@
+
+{
+  "title": "Codex YACO",
+  "default": "Predeterminado",
+  "meta": {
+    "name": "Nombre",
+    "category": "Categoría",
+    "events": "Eventos",
+    "item_type": "Tipo de objeto",
+    "tags": "Etiquetas",
+    "stats": "Estadísticas",
+    "offhand_ability": "Habilidad de mano secundaria",
+    "spell_type": "Habilidad / Hechizo",
+    "used_by": "Utilizado por",
+    "off_hands": "Mano secundaria",
+    "two_handed": "Arma de dos manos",
+    "dismantled_by": "Materiales de desmantelamiento",
+    "follower": "Seguidor"
+  },
+  "stats": {
+    "element": "Elemento"
+  },
+  "settings": {
+    "title": "Configuración",
+    "theme": {
+      "title": "Tema",
+      "currentTheme": "Tema actual",
+      "choice": "Seleccionar tema"
+    },
+    "general": {
+      "title": "General",
+      "enemyEditor": "Editor de enemigos",
+      "enemyEditorSubtitle": "Activar el editor de enemigos",
+      "forceUpdate": "Forzar reinicio",
+      "forceUpdateSubtitle": "Limpiar los datos y reiniciar",
+      "showDetail": "Mostrar etiquetas detalladas",
+      "showDetailSubtitle": "Reemplazar algunos iconos de etiquetas por texto",
+      "showMaterial": "Mostrar materiales de mejora",
+      "showMaterialSubtitle": "Mostrar los materiales necesarios para mejorar objetos",
+      "showPage": "Mostrar paginación de resultados",
+      "showPageSubtitle": "Usar paginación en lugar de desplazamiento infinito",
+      "showStats": "Mostrar estadísticas",
+      "showStatsSubtitle": "Mostrar las estadísticas de los resultados",
+      "showStatus": "Mostrar estados",
+      "showStatusSubtitle": "Mostrar los estados de los resultados"
+    },
+    "credit": {
+      "title": "Créditos",
+      "website": "Sitio web oficial"
+    },
+    "about": {
+      "title": "Acerca de",
+      "author": "Autor",
+      "appVersion": "Versión del Codex",
+      "extraUpdateAt": "Última actualización de YACO Extra",
+      "lastUpdateAt": "Última actualización de datos"
+    },
+    "locale": {
+      "applySetting": "Aplicar configuración de idioma",
+      "choice": "Seleccionar idioma",
+      "prefLocale": "Idioma preferido",
+      "selectedLocales": "Idiomas seleccionados",
+      "title": "Idiomas"
+    }
+  },
+  "filters": {
+    "search": "Buscar",
+    "title": "Filtros",
+    "operator": {
+      "in_any": "Incluir cualquiera",
+      "sub_any": "Excluir cualquiera",
+      "in_all": "Incluir todos",
+      "sub_all": "Excluir todos",
+      "pass": "Sin filtro"
+    },
+    "options": {
+      "eventDrops": "Incluir recompensas de eventos",
+      "searchNameOnly": "Buscar solo por nombre",
+      "title": "Opciones de filtrado"
+    }
+  },
+  "sorts": {
+    "title": "Ordenar"
+  },
+  "units": {
+    "turns": "turnos",
+    "turn": "turno",
+    "mana": "maná",
+    "level": "Nivel",
+    "per_m": "/M"
+  },
+  "assess": {
+    "angLevel": "Nivel de Anguish",
+    "assess": "Evaluar",
+    "base": "Base",
+    "bossScaling": "Escalado de jefe",
+    "bossScalingInput": "Selecciona el escalado de jefe e inténtalo de nuevo",
+    "level": "Nivel",
+    "predict": "Predecir",
+    "quality": "Calidad",
+    "query": "Consultar",
+    "setQualityCode": "Calidad predeterminada",
+    "title": "Evaluación de equipo",
+    "gearChoice": "Seleccionar equipo",
+    "viewGear": "Estadísticas del equipo"
+  },
+  "bossScaling": {
+    "name": {
+      "0": "Desconocido",
+      "1": "Con escalado de jefe",
+      "-1": "Sin escalado de jefe"
+    },
+    "select": {
+      "0": "Sin configurar",
+      "1": "Sí",
+      "-1": "No"
+    }
+  },
+  "boolean_text": {
+    "0": "No",
+    "1": "Sí"
+  },
+  "compare": {
+    "add": "Añadido",
+    "addMoreGear": "Pulsa el botón de abajo para añadir más equipo",
+    "full": "¡Se alcanzó el límite máximo!",
+    "title": "Comparación"
+  },
+  "enemy": {
+    "choice": "Seleccionar enemigo",
+    "elementImmunities": "Inmunidades elementales",
+    "elementResistances": "Resistencias elementales",
+    "elementWeaknesses": "Debilidades elementales",
+    "stats": "Estadísticas del enemigo",
+    "statusImmunities": "Inmunidades a estados alterados",
+    "title": "Editor de enemigos",
+    "viewBuff": "Efectos de habilidades"
+  },
+  "helper": {
+    "apply": "Aplicar",
+    "close": "Cerrar",
+    "notFound": "No hay más resultados",
+    "page": {
+      "goto": "Ir a",
+      "next": "Siguiente",
+      "pervious": "Anterior"
+    },
+    "pageNotFound": "Página no encontrada",
+    "reloadAlert": "Al aplicar los cambios se recargará el sitio web.",
+    "save": "Guardar",
+    "tooltip": {
+      "provider": "Proporcionado por YACO Extra",
+      "status": "Color de la etiqueta de estado"
+    }
+  },
+  "proof": {
+    "baseRate": "Tasa base",
+    "count": "Cantidad",
+    "title": "Pruebas de gremio",
+    "choiceMaterial": "Seleccionar material"
+  },
+  "quality": {
+    "broken": "Roto",
+    "default": "Predeterminado",
+    "demonforged": "Forjado por demonios",
+    "famed": "Famoso",
+    "godforged": "Forjado por dioses",
+    "legendary": "Legendario",
+    "masterforged": "Forjado por maestros",
+    "ornate": "Ornamentado",
+    "poor": "Pobre",
+    "regular": "Normal",
+    "superior": "Superior"
+  },
+  "tower": {
+    "floors": "Pisos",
+    "localTime": "Hora local",
+    "title": "Torre de Olimpia"
+  },
+  "update": {
+    "reload": "Recargar",
+    "updatedDate": "Nuevos datos disponibles",
+    "web": "Sitio web actualizado"
+  }
+}
